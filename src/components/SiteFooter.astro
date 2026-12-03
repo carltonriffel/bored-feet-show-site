@@ -6,17 +6,11 @@ import { config } from '@/data/config'
 <footer class="site-footer wrap">
   <div class="footer-top">
     <Brand />
-    <p>A little room for big ideas.</p>
-    <a href="/podcast.xml">Podcast RSS ↗</a>
-    <a href="/rss.xml">Journal RSS ↗</a>
+    <p>Hosted by {config.podcast.author}</p>
+    {config.podcast.platforms.map(({ label, href }) => <a href={href}>{label}</a>)}
   </div>
   <div class="footer-bottom">
-    <span>
-      © {new Date().getFullYear()} {config.podcast.copyright}
-    </span>
-    <span>
-      Made with <a href="https://prosefly.com/">Prosefly</a> & a little
-      curiosity.
-    </span>
+    <span>© {new Date().getFullYear()} {config.podcast.copyright}</span>
+    <span>Built with <a href="https://prosefly.com/">Prosefly</a></span>
   </div>
 </footer>

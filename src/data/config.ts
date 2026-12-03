@@ -1,44 +1,27 @@
+const platforms = [
+  { label: 'YouTube', href: process.env.PODCAST_YOUTUBE_URL, icon: 'lucide:play' },
+  { label: 'Spotify', href: process.env.PODCAST_SPOTIFY_URL, icon: 'lucide:audio-lines' },
+  { label: 'Apple Podcasts', href: process.env.PODCAST_APPLE_URL, icon: 'lucide:podcast' },
+  { label: 'RSS feed', href: process.env.PODCAST_RSS_URL, icon: 'lucide:rss' },
+].flatMap(({ href, ...platform }) => href ? [{ ...platform, href }] : [])
+
 export const config = {
   site: {
-    name: 'Iris',
-    title: 'Iris — A little room for big ideas',
+    name: 'Bored Feet Show',
+    title: 'Bored Feet Show | AI Talk for CMs',
     description:
-      'Conversations about making things, finding your own rhythm, and living a little more intentionally. An independent podcast and journal.',
-    url: 'https://astro-template-iris.prosefly.dev/',
+      'AI news, tools, and ideas helping component manufacturers cut the busywork and build better systems.',
+    url: process.env.SITE_URL || 'https://carltonriffel.github.io/',
     language: 'en',
   },
   podcast: {
-    // Replace these homepage URLs with your show's listings when available.
-    platforms: [
-      {
-        label: 'Apple Podcasts',
-        href: 'https://podcasts.apple.com/',
-        icon: 'lucide:podcast',
-      },
-      {
-        label: 'Spotify',
-        href: 'https://open.spotify.com/',
-        icon: 'lucide:audio-lines',
-      },
-      {
-        label: 'YouTube Music',
-        href: 'https://music.youtube.com/',
-        icon: 'lucide:play',
-      },
-      {
-        label: 'Pocket Casts',
-        href: 'https://pocketcasts.com/',
-        icon: 'lucide:headphones',
-      },
-      { label: 'RSS feed', href: '/podcast.xml', icon: 'lucide:rss' },
-    ],
-    author: 'Alex Morgan',
-    email: 'hello@example.com',
-    category: 'Arts',
+    platforms,
+    author: 'Carlton Riffel and Craig Mooney',
+    email: process.env.PODCAST_EMAIL || '',
+    category: 'Technology',
     explicit: false,
-    // Shared by the website and RSS: square JPEG/PNG without transparency.
-    artwork: '/images/show.png',
-    copyright: 'Alex Morgan',
+    artwork: '/images/bored-feet-square.jpg',
+    copyright: 'Bored Feet Show',
   },
   content: {
     episodes: { perPage: 12 },
@@ -46,9 +29,7 @@ export const config = {
   },
   navigation: [
     { label: 'Episodes', href: '/episodes/' },
-    { label: 'Journal', href: '/blog/' },
     { label: 'Hosts', href: '/hosts/' },
-    { label: 'Guests', href: '/guests/' },
     { label: 'About', href: '/about/' },
   ],
 }

@@ -1,3 +1,4 @@
+import { sitePath } from './site-path'
 import { getCollection, type CollectionEntry } from 'astro:content'
 
 export type Host = CollectionEntry<'hosts'>
@@ -26,18 +27,18 @@ function resolvePeople<Entry extends Person>(
 }
 
 export async function getHosts(): Promise<Host[]> {
-  const hosts = await getCollection('hosts')
+  const hosts = await getCollection('hosts', ({ data }) => !data.demo)
   if (hosts.length === 0)
     throw new Error('Add at least one host YAML file to src/data/hosts/.')
   return hosts
 }
 
 export async function getGuests(): Promise<Guest[]> {
-  return getCollection('guests')
+  return getCollection('guests', ({ data }) => !data.demo)
 }
 
 export function personProfileUrl(person: Person) {
-  return `/${person.collection}/${person.id}/`
+  return sitePath(`/${person.collection}/${person.id}/`)
 }
 
 export async function getEpisodes(): Promise<Episode[]> {

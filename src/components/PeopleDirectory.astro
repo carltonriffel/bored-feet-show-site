@@ -12,21 +12,14 @@ const { people, kind } = Astro.props
 const isHosts = kind === 'host'
 const title = isHosts ? 'Hosts' : 'Guests'
 const description = isHosts
-  ? 'Meet the people who ask the questions, guide the conversations, and write the journal.'
-  : 'Meet the writers, makers, and thoughtful voices who bring a new perspective to each conversation.'
+  ? 'Meet Carlton Riffel and Craig Mooney, the co-hosts of Bored Feet Show.'
+  : 'Meet the guests joining the conversation about AI and component manufacturing.'
 ---
 
 <BaseLayout title={`${title} — ${config.site.name}`} description={description}>
   <section class="people-directory archive wrap">
     <header class="page-intro">
-      <span class="eyebrow">
-        {isHosts ? 'Behind the microphone' : 'Pull up a chair'}
-      </span>
-      <h1>
-        {isHosts ? 'The questions begin' : 'A conversation starts'}
-        <br />
-        <em>{isHosts ? 'with our hosts.' : 'with a guest.'}</em>
-      </h1>
+      <h1>{title}</h1>
       <p>{description}</p>
     </header>
     <p class="people-count">

@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '@/lib/site-path'
 import type { Person } from '@/lib/content'
 interface Props {
   person: Person
@@ -20,7 +21,7 @@ const initials = person.data.name
 >
   {person.data.avatar ? (
     <img
-      src={person.data.avatar}
+      src={sitePath(person.data.avatar)}
       alt=""
       width={size}
       height={size}

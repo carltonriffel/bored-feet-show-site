@@ -1,3 +1,4 @@
+import { sitePath } from '@/lib/site-path'
 import rss from '@astrojs/rss'
 import { render } from 'astro:content'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
@@ -19,11 +20,11 @@ export async function GET({ site }: APIContext) {
   const [episodes, hosts] = await Promise.all([getEpisodes(), getHosts()])
   const renderers = await loadRenderers([getContainerRenderer()])
   const container = await AstroContainer.create({ renderers })
-  const absolute = (path: string) => escapeXml(new URL(path, origin).href)
+  const absolute = (path: string) => escapeXml(new URL(sitePath(path), origin).href)
   return rss({
     title: config.site.name,
     description: config.site.description,
-    site: origin,
+    site: new URL(sitePath('/'), origin),
     xmlns: {
       itunes: 'http://www.itunes.com/dtds/podcast-1.0.dtd',
       atom: 'http://www.w3.org/2005/Atom',
@@ -46,7 +47,7 @@ export async function GET({ site }: APIContext) {
     ].join('\n'),
     items: await Promise.all(
       episodes.map(async (episode) => {
-        const episodeUrl = new URL('/episodes/' + episode.id + '/', origin)
+        const episodeUrl = new URL(sitePath('/episodes/' + episode.id + '/'), origin)
         const { Content } = await render(episode)
         const renderedHtml = await container.renderToString(Content, {
           request: new Request(episodeUrl),
@@ -56,9 +57,9 @@ export async function GET({ site }: APIContext) {
           description: episode.data.description,
           content: await prepareShowNotes(renderedHtml, episodeUrl),
           pubDate: episode.data.publishedAt,
-          link: `/episodes/${episode.id}/`,
+          link: new URL(sitePath(`/episodes/${episode.id}/`), origin).href,
           enclosure: {
-            url: new URL(episode.data.audio.src, origin).href,
+            url: new URL(sitePath(episode.data.audio.src), origin).href,
             length: episode.data.audio.size,
             type: episode.data.audio.type,
           },

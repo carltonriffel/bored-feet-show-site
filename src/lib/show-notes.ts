@@ -1,3 +1,4 @@
+import { sitePath } from './site-path'
 import { unified } from 'unified'
 import rehypeParse from 'rehype-parse'
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize'
@@ -49,7 +50,7 @@ function resolveLinks(nodes: RootContent[], base: URL) {
     for (const attribute of ['href', 'src']) {
       const value = node.properties[attribute]
       if (typeof value === 'string') {
-        node.properties[attribute] = new URL(value, base).href
+        node.properties[attribute] = new URL(sitePath(value), base).href
       }
     }
     resolveLinks(node.children, base)

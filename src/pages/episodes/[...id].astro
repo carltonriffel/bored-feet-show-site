@@ -1,7 +1,9 @@
 ---
+import { sitePath } from '@/lib/site-path'
 import { AudioPlayer, Badge, Icon } from '@prosefly/astro-components'
 import { render } from 'astro:content'
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import { config } from '@/data/config'
 import EpisodeCard from '@/components/EpisodeCard.astro'
 import PersonAvatar from '@/components/PersonAvatar.astro'
 import PersonCard from '@/components/PersonCard.astro'
@@ -31,13 +33,13 @@ const related = (await getEpisodes())
 ---
 
 <BaseLayout
-  title={`${data.title} — Iris`}
+  title={`${data.title} | ${config.site.name}`}
   description={data.description}
   image={data.artwork}
   type="article"
 >
   <article class="episode-detail wrap">
-    <a class="text-link back-link" href="/episodes/">
+    <a class="text-link back-link" href={sitePath('/episodes/')}>
       <Icon name="lucide:arrow-left" size={16} /> All episodes
     </a>
     <header class="episode-detail-header">
@@ -87,8 +89,8 @@ const related = (await getEpisodes())
         )}
       </div>
       <AudioPlayer
-        artwork={data.artwork}
-        src={data.audio.src}
+        artwork={sitePath(data.artwork)}
+        src={sitePath(data.audio.src)}
         duration={data.audio.duration}
         title={data.title}
         artist={formatNames([...episode.hosts, ...episode.guests])}
@@ -119,10 +121,10 @@ const related = (await getEpisodes())
           Meet the voices <Icon name="lucide:arrow-right" size={16} />
         </a>
         <p data-chapter-status role="status" class="chapter-status"></p>
-        <a class="text-link" href={data.audio.src} download>
+        <a class="text-link" href={sitePath(data.audio.src)} download>
           Download audio <Icon name="lucide:arrow-up-right" size={16} />
         </a>
-        <a class="text-link" href="/podcast.xml">
+        <a class="text-link" href={sitePath('/podcast.xml')}>
           Subscribe to Iris <Icon name="lucide:rss" size={16} />
         </a>
       </aside>

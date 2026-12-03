@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '@/lib/site-path'
 import { Icon } from '@prosefly/astro-components'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PersonAvatar from './PersonAvatar.astro'
@@ -31,7 +32,7 @@ const directory = kind === 'host' ? '/hosts/' : '/guests/'
   description={person.data.bio}
 >
   <article class="person-profile wrap">
-    <a class="text-link back-link" href={directory}>
+    <a class="text-link back-link" href={sitePath(directory)}>
       <Icon name="lucide:arrow-left" size={16} /> All {kind}s
     </a>
     <header class="person-profile-header">
@@ -75,7 +76,7 @@ const directory = kind === 'host' ? '/hosts/' : '/guests/'
             {person.data.name}.
           </p>
         </div>
-        <a class="text-link" href="/episodes/">
+        <a class="text-link" href={sitePath('/episodes/')}>
           All episodes <Icon name="lucide:arrow-up-right" size={17} />
         </a>
       </div>
@@ -96,7 +97,7 @@ const directory = kind === 'host' ? '/hosts/' : '/guests/'
             <h2 id="writing-heading">From the journal.</h2>
             <p>Recent writing by {person.data.name}.</p>
           </div>
-          <a class="text-link" href="/blog/">
+          <a class="text-link" href={sitePath('/blog/')}>
             All writing <Icon name="lucide:arrow-up-right" size={17} />
           </a>
         </div>

@@ -1,3 +1,4 @@
+import { sitePath } from './site-path'
 import { unified } from 'unified'
 import remarkParse from 'remark-parse'
 import { toString } from 'mdast-util-to-string'
@@ -54,16 +55,16 @@ export function personElement(
   origin: URL,
 ) {
   const href = escapeXml(
-    new URL(`/${person.collection}/${person.id}/`, origin).href,
+    new URL(sitePath(`/${person.collection}/${person.id}/`), origin).href,
   )
   const image = person.data.avatar
-    ? ` img="${escapeXml(new URL(person.data.avatar, origin).href)}"`
+    ? ` img="${escapeXml(new URL(sitePath(person.data.avatar), origin).href)}"`
     : ''
   return `<podcast:person role="${role}" group="cast" href="${href}"${image}>${escapeXml(person.data.name)}</podcast:person>`
 }
 
 export function artworkElements(src: string, title: string, origin: URL) {
-  const url = new URL(src, origin)
+  const url = new URL(sitePath(src), origin)
   if (url.protocol !== 'https:' || !/\.(jpe?g|png)$/i.test(url.pathname)) {
     throw new Error(
       'RSS artwork for "' +

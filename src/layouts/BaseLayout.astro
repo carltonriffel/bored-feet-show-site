@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '@/lib/site-path'
 import SiteHeader from '@/components/SiteHeader.astro'
 import SiteFooter from '@/components/SiteFooter.astro'
 import { config } from '@/data/config'
@@ -22,10 +23,11 @@ const {
   authors = [],
 } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
+const rssFeed = config.podcast.platforms.find(({ label }) => label === 'RSS feed')
 ---
 
 <!doctype html>
-<html lang={config.site.language} data-theme="light">
+<html lang={config.site.language} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -33,28 +35,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site)
     <meta name="description" content={description} />
     {authors.length > 0 && <meta name="author" content={authors.join(', ')} />}
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f6f3eb" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#171a19" />
+    <link rel="icon" type="image/png" href={sitePath('/images/bored-feet-mark.png')} />
     <link rel="canonical" href={canonical} />
-    {previousUrl && <link rel="prev" href={new URL(previousUrl, Astro.site)} />}
-    {nextUrl && <link rel="next" href={new URL(nextUrl, Astro.site)} />}
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title="Iris podcast"
-      href="/podcast.xml"
-    />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title="Iris journal"
-      href="/rss.xml"
-    />
+    {previousUrl && <link rel="prev" href={new URL(sitePath(previousUrl), Astro.site)} />}
+    {nextUrl && <link rel="next" href={new URL(sitePath(nextUrl), Astro.site)} />}
+    {rssFeed && <link rel="alternate" type="application/rss+xml" title={config.site.name} href={rssFeed.href} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={type} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image" content={new URL(sitePath(image), Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>

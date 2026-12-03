@@ -19,8 +19,8 @@ const categories = [
 <BaseLayout
   title={
     page.currentPage === 1
-      ? 'Episodes — Iris'
-      : `Episodes — Page ${page.currentPage} — Iris`
+      ? `Episodes | ${config.site.name}`
+      : `Episodes — Page ${page.currentPage} | ${config.site.name}`
   }
   previousUrl={
     page.currentPage > 1
@@ -32,7 +32,7 @@ const categories = [
       ? archivePageUrl('/episodes/', page.currentPage + 1)
       : undefined
   }
-  description="A collection of unhurried conversations about creativity, culture, and everyday life."
+  description={config.site.description}
 >
   <section
     class="archive wrap"
@@ -40,13 +40,8 @@ const categories = [
     data-page-size={config.content.episodes.perPage}
   >
     <header class="page-intro">
-      <span class="eyebrow">The listening room</span>
-      <h1>
-        One conversation.
-        <br />
-        <em>A new perspective.</em>
-      </h1>
-      <p>Find a voice, a question, or a little company for your day.</p>
+      <h1>Episodes</h1>
+      <p>Watch conversations about AI and the work that goes into building components.</p>
     </header>
     <div class="archive-tools">
       <div class="filters" role="group" aria-label="Filter episodes by topic">

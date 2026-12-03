@@ -1,4 +1,5 @@
 ---
+import { sitePath } from '@/lib/site-path'
 import Brand from './Brand.astro'
 import { config } from '@/data/config'
 const pathname = Astro.url.pathname
@@ -9,8 +10,8 @@ const pathname = Astro.url.pathname
   <nav aria-label="Main navigation">
     {config.navigation.map((link) => (
       <a
-        href={link.href}
-        aria-current={pathname.startsWith(link.href) ? 'page' : undefined}
+        href={sitePath(link.href)}
+        aria-current={pathname.startsWith(sitePath(link.href)) ? 'page' : undefined}
       >
         {link.label}
       </a>

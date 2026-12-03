@@ -1,3 +1,17 @@
+# Bored Feet Show
+
+The Bored Feet Show site uses the Iris Astro template. Demo episodes and journal posts are drafts, and demo people are hidden from public pages.
+
+## GitHub Pages
+
+In **Settings → Pages → Build and deployment**, choose **GitHub Actions** as the source. The included deployment workflow builds and publishes pushes to `main`. To trigger the first build manually, open **Actions → Deploy Bored Feet to GitHub Pages → Run workflow**.
+
+The workflow reads the site origin and path from GitHub Pages. This supports both `carltonriffel.github.io/bored-feet-show-site/` and a custom domain configured in Pages.
+
+Once the podcast accounts are ready, add your public links under **Settings → Secrets and variables → Actions → Variables** as `PODCAST_YOUTUBE_URL`, `PODCAST_SPOTIFY_URL`, `PODCAST_APPLE_URL`, and `PODCAST_RSS_URL`. Use the Spotify-hosted RSS URL if Spotify is your podcast host. Missing links stay hidden.
+
+---
+
 <p align="center">
   <img src="public/favicon.svg" width="64" height="64" alt="Iris flower mark" />
 </p>

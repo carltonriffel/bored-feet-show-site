@@ -6,6 +6,7 @@ import { config } from './src/data/config.ts'
 
 export default defineConfig({
   site: config.site.url,
+  base: process.env.SITE_BASE || '/',
   output: 'static',
   trailingSlash: 'always',
   devToolbar: { enabled: false },

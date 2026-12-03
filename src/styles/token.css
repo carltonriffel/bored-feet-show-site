@@ -1,30 +1,32 @@
 /*
- * Iris theme settings. Edit these values to customize the template.
+ * Bored Feet Show theme settings.
  * Responsive overrides and Prosefly aliases are included below.
  */
 :root {
   /* Colors */
-  --color-canvas: #f6f3eb;
-  --color-ink: #26352e;
-  --color-muted: #62685d;
-  --color-accent: #bc4b29;
-  --color-line: #d8d9cc;
-  --color-surface: #ecebe1;
-  --color-card: #efeee5;
-  --color-inset: #e9eadf;
-  --color-inset-border: #e0e1d3;
-  --color-prose: #4f594f;
-  --color-meta-separator: #a1a794;
-  --color-accent-soft: #f0e2d3;
-  --color-accent-contrast: #fff8ee;
-  --color-border-muted: #b8bbaa;
-  --color-selection: #e9bda2;
-  --color-button-hover: #3d5246;
-  --color-progress-track: #d4d7c8;
+  --color-blue: #8cdee8;
+  --color-blue-deep: #147f90;
+  --color-canvas: #171a19;
+  --color-ink: #f6f0df;
+  --color-muted: #bac3bf;
+  --color-accent: #f0c464;
+  --color-line: #495552;
+  --color-surface: #212926;
+  --color-card: #232b29;
+  --color-inset: #27302e;
+  --color-inset-border: #54615e;
+  --color-prose: #d5ddd8;
+  --color-meta-separator: #84938d;
+  --color-accent-soft: #4c3e25;
+  --color-accent-contrast: #1c1a13;
+  --color-border-muted: #687770;
+  --color-selection: #415b58;
+  --color-button-hover: #ffda87;
+  --color-progress-track: #485a54;
 
   /* Fonts and shared text sizes */
   --font-sans: 'Geist Variable', sans-serif;
-  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-serif: Impact, 'Arial Narrow', 'Geist Variable', sans-serif;
   --text-fine: 0.75rem;
   --text-caption: var(--text-fine);
   --text-meta: 0.8125rem;
@@ -51,7 +53,7 @@
   --line-height-description: 1.75;
   --line-height-prose: 1.75;
   --line-height-bio: 1.75;
-  --tracking-heading: -0.025em;
+  --tracking-heading: 0.01em;
   --tracking-eyebrow: 0.12em;
   --tracking-meta: 0.09em;
   --tracking-brand: -0.09em;

@@ -17,6 +17,7 @@ const person = z.object({
   role: z.string().min(1),
   bio: z.string().min(1),
   avatar: z.string().optional(),
+  demo: z.boolean().default(false),
   links: z
     .array(z.object({ label: z.string().min(1), url: z.url() }))
     .default([]),
