@@ -24,7 +24,9 @@ const youtubeId = mediaUrl && (mediaUrl.hostname === 'youtu.be'
 const embed = youtubeId && /^[\w-]{11}$/.test(youtubeId)
   ? `https://www.youtube-nocookie.com/embed/${youtubeId}`
   : null
-const video = data.video && mediaUrl?.pathname.endsWith('.mp4') ? sitePath(data.video) : null
+const nativeType = mediaUrl?.pathname.endsWith('.mp4') ? 'video/mp4'
+  : mediaUrl?.pathname.endsWith('.webm') ? 'video/webm' : null
+const video = data.video && nativeType ? sitePath(data.video) : null
 const people = [...episode.hosts, ...episode.guests]
 ---
 
@@ -40,7 +42,7 @@ const people = [...episode.hosts, ...episode.guests]
     {embed && <iframe class="bf-player" src={embed} title={data.title} allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen />}
     {video && (
       <video class="bf-player" controls playsinline preload="metadata" poster={sitePath(data.artwork)} aria-label={data.title}>
-        <source src={video} type="video/mp4" />
+        <source src={video} type={nativeType} />
         <a href={video}>Open video</a>
       </video>
     )}
@@ -57,7 +59,7 @@ const people = [...episode.hosts, ...episode.guests]
     {episode.body?.trim() && <div class="prose bf-notes"><Content /></div>}
     <div class="bf-episode-links">
       {people.map((person) => <a href={personProfileUrl(person)}>{person.data.name}</a>)}
-      {data.video && <a href={sitePath(data.video)}>Open video</a>}
+      {data.video && (embed || video) && <a href={sitePath(data.video)}>Open video</a>}
       {data.audio && <a href={sitePath(data.audio.src)} download>Download audio</a>}
     </div>
   </article>

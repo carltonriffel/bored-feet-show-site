@@ -9,7 +9,7 @@ hosts:
   - carlton-riffel
   - craig-mooney
 artwork: /images/data-before-ai.jpg
-video: /media/bored-feet-sample.mp4
+video: /media/bored-feet-sample.webm
 ---
 
 This short clip previews the website player.
