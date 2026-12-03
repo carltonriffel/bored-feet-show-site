@@ -22,9 +22,6 @@ const description = isHosts
       <h1>{title}</h1>
       <p>{description}</p>
     </header>
-    <p class="people-count">
-      {people.length} {people.length === 1 ? kind : `${kind}s`}
-    </p>
     <div class="people-directory-grid">
       {people.map((person) => (
         <PersonCard person={person} kind={kind} headingLevel={2} />

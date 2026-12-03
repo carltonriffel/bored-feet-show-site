@@ -4,6 +4,7 @@ import SiteHeader from '@/components/SiteHeader.astro'
 import SiteFooter from '@/components/SiteFooter.astro'
 import { config } from '@/data/config'
 import '@/styles/global.css'
+import '@/styles/bored-feet.css'
 interface Props {
   title?: string
   description?: string
@@ -48,7 +49,7 @@ const rssFeed = config.podcast.platforms.find(({ label }) => label === 'RSS feed
     <meta property="og:image" content={new URL(sitePath(image), Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  <body style={`--bf-texture: url("${sitePath('/images/bored-feet-texture.webp')}")`}>
     <a class="skip-link" href="#main">
       Skip to content
     </a>

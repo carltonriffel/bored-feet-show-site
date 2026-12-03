@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import EpisodeCard from '@/components/EpisodeCard.astro'
-import ListenBanner from '@/components/ListenBanner.astro'
 import Pagination from './Pagination.astro'
 import { config } from '@/data/config'
 import { archivePageUrl, type PaginationPage } from '@/lib/pagination'
@@ -41,9 +40,8 @@ const categories = [
   >
     <header class="page-intro">
       <h1>Episodes</h1>
-      <p>Watch conversations about AI and the work that goes into building components.</p>
     </header>
-    <div class="archive-tools">
+    {episodes.length > 3 && <div class="archive-tools">
       <div class="filters" role="group" aria-label="Filter episodes by topic">
         <button type="button" data-filter="all" aria-pressed="true">
           All episodes
@@ -64,10 +62,8 @@ const categories = [
           placeholder="Search episodes or guests…"
         />
       </div>
-    </div>
-    <p class="results-label" aria-live="polite" data-result-count>
-      {page.totalItems} conversations
-    </p>
+    </div>}
+    {episodes.length > 3 && <p class="sr-only" aria-live="polite" data-result-count>{page.totalItems} episodes</p>}
     <div class="episode-grid" data-episode-results>
       {page.items.map((episode) => (
         <EpisodeCard episode={episode} />
@@ -104,11 +100,11 @@ const categories = [
         <EpisodeCard episode={episode} />
       ))}
     </template>
+    {episodes.length === 0 && <p class="empty-state">Episodes coming soon.</p>}
     <p class="empty-state" data-empty hidden>
-      No conversations found. Try another topic or search.
+      No episodes found.
     </p>
   </section>
-  <ListenBanner />
   <script>
     const archive = document.querySelector<HTMLElement>(
       '[data-episode-archive]',
@@ -169,7 +165,7 @@ const categories = [
       if (!isFiltering) {
         grid?.replaceChildren(...original.map((card) => card.cloneNode(true)))
         if (count)
-          count.textContent = `${cards.length} ${cards.length === 1 ? 'conversation' : 'conversations'}`
+          count.textContent = `${cards.length} ${cards.length === 1 ? 'episode' : 'episodes'}`
         if (empty) empty.hidden = cards.length > 0
         if (filterPagination) filterPagination.hidden = true
         return
@@ -181,7 +177,7 @@ const categories = [
       )
       currentPage = 1
       if (count)
-        count.textContent = `${filtered.length} ${filtered.length === 1 ? 'conversation' : 'conversations'}`
+        count.textContent = `${filtered.length} ${filtered.length === 1 ? 'episode' : 'episodes'}`
       if (empty) empty.hidden = filtered.length > 0
       renderResults()
     }

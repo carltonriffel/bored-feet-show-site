@@ -1,120 +1,49 @@
 ---
-import { sitePath } from '@/lib/site-path'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import EpisodeCard from '@/components/EpisodeCard.astro'
 import { config } from '@/data/config'
 import { getEpisodes } from '@/lib/content'
+import { sitePath } from '@/lib/site-path'
 
-const episodes = await getEpisodes()
-const latest = episodes[0]
+const [featured, ...episodes] = await getEpisodes()
 ---
 
 <BaseLayout>
-  <section class="hero wrap" aria-labelledby="show-heading">
-    <div class="hero-copy">
-      <p class="eyebrow">The Bored Feet Show</p>
-      <h1 id="show-heading">AI talk<br />for <em>CMs.</em></h1>
-      <p>{config.site.description}</p>
-      <div class="hero-actions">
-        <a class="button" href={sitePath(latest ? `/episodes/${latest.id}/` : '/episodes/')}>
-          {latest ? 'Latest episode' : 'Explore episodes'}
-        </a>
-        <a class="text-link" href={sitePath('/hosts/')}>Meet Carlton and Craig</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <img src={sitePath('/images/bored-feet-wide.jpg')} alt="Bored Feet cover artwork with a roof truss" width="1400" height="896" fetchpriority="high" />
+  <section class="bf-hero wrap" aria-labelledby="show-title">
+    <figure class="bf-cover">
+      <img src={sitePath(config.podcast.artwork)} alt="Carlton and Craig on the gold and cyan Bored Feet cover" width="1200" height="1200" fetchpriority="high" />
+    </figure>
+    <div class="bf-hero-copy">
+      <h1 id="show-title">AI for the <em>shop floor.</em></h1>
+      <p>AI news, tools, and ideas for component manufacturers.</p>
+      <a class="bf-watch" href={sitePath(featured ? `/episodes/${featured.id}/` : '/episodes/')}>
+        {featured?.data.sample ? 'Watch the sample' : 'Watch episodes'}
+      </a>
+      <p class="bf-host-credit">With <a href={sitePath('/hosts/')}>Carlton Riffel & Craig Mooney</a></p>
     </div>
   </section>
 
-  {config.podcast.platforms.length > 0 && (
-    <div class="platform-band">
-      <nav class="wrap" aria-label="Follow Bored Feet Show">
-        <span>Follow the show</span>
-        {config.podcast.platforms.map(({ label, href }) => <a href={href}>{label}</a>)}
-      </nav>
-    </div>
+  {featured && (
+    <section class="bf-paper" aria-labelledby="featured-title">
+      <div class="bf-feature wrap">
+        <a class="bf-feature-image" href={sitePath(`/episodes/${featured.id}/`)} aria-label={`Watch: ${featured.data.title}`}>
+          <img src={sitePath(featured.data.artwork)} alt="" width="960" height="540" loading="lazy" />
+          <span class="bf-play" aria-hidden="true"></span>
+        </a>
+        <div>
+          <p class="bf-label">{featured.data.sample ? 'Sample episode' : `Episode ${featured.data.number}`}</p>
+          <h2 id="featured-title">{featured.data.title}</h2>
+          <p>{featured.data.description}</p>
+          <a class="bf-text-link" href={sitePath(`/episodes/${featured.id}/`)}>Watch video</a>
+        </div>
+      </div>
+    </section>
   )}
 
-  <section class="episodes-section wrap" aria-labelledby="episodes-heading">
-    <div class="section-heading">
-      <h2 id="episodes-heading">Episodes</h2>
-      {episodes.length > 0 && <a class="text-link" href={sitePath('/episodes/')}>All episodes</a>}
-    </div>
-    {episodes.length ? (
-      <div class="episode-grid">
-        {episodes.slice(0, 3).map((episode) => <EpisodeCard episode={episode} />)}
-      </div>
-    ) : (
-      <div class="episode-teaser">
-        <p class="eyebrow">Episode 01 · Coming soon</p>
-        <h3>Is Your Data AI Friendly?</h3>
-        <p>Carlton and Craig talk about getting shop knowledge out of inboxes, spreadsheets, and people’s heads so AI has something reliable to work with.</p>
-      </div>
-    )}
-  </section>
+  {episodes.length > 0 && (
+    <section class="episodes-section wrap" aria-labelledby="episode-list">
+      <div class="section-heading"><h2 id="episode-list">More episodes</h2><a class="text-link" href={sitePath('/episodes/')}>All episodes</a></div>
+      <div class="episode-grid">{episodes.slice(0, 3).map((episode) => <EpisodeCard episode={episode} />)}</div>
+    </section>
+  )}
 </BaseLayout>
-
-<style>
-  .hero {
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-  }
-  .hero-copy > .eyebrow {
-    color: var(--color-blue);
-    font-size: var(--text-ui);
-    margin: 0;
-  }
-  .hero h1 {
-    font-size: clamp(3.3rem, 7vw, 7rem);
-    line-height: .94;
-    text-transform: uppercase;
-  }
-  .hero-copy > p:not(.eyebrow) {
-    max-width: 32rem;
-    font-size: var(--text-intro);
-  }
-  .hero-art {
-    margin: 0 8px 8px 0;
-    border: 1px solid var(--color-line);
-    box-shadow: 8px 8px 0 var(--color-blue-deep);
-  }
-  .hero-art img {
-    width: 100%;
-  }
-  .platform-band {
-    border-block: 1px solid var(--color-line);
-    background: var(--color-surface);
-  }
-  .platform-band nav {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3) var(--space-6);
-    flex-wrap: wrap;
-    padding-block: var(--space-4);
-  }
-  .platform-band a {
-    color: var(--color-blue);
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-  .episode-teaser {
-    border: 1px solid var(--color-line);
-    border-left: 4px solid var(--color-blue-deep);
-    background: var(--color-card);
-    padding: clamp(1.25rem, 4vw, 2rem);
-  }
-  .episode-teaser h3 {
-    font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    line-height: 1.1;
-    margin-bottom: .6rem;
-  }
-  .episode-teaser p:last-child {
-    max-width: 57ch;
-    margin-bottom: 0;
-    color: var(--color-prose);
-  }
-  @media (max-width: 700px) {
-    .hero { grid-template-columns: 1fr; }
-  }
-</style>

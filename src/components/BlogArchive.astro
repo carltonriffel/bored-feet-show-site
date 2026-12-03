@@ -32,16 +32,10 @@ const { page } = Astro.props
 >
   <section class="archive wrap">
     <header class="page-intro">
-      <span class="eyebrow">Beyond the microphone</span>
+      <span class="eyebrow">Bored Feet Show</span>
       <h1>
-        Some thoughts
-        <br />
-        <em>need a page.</em>
+        Journal
       </h1>
-      <p>
-        A companion to the conversations. Field notes, small discoveries, and
-        the occasional longer thought.
-      </p>
     </header>
     <PostList posts={page.items} />
     <Pagination
@@ -50,7 +44,7 @@ const { page } = Astro.props
       base="/blog/"
       label="Journal pagination"
     />
-    {page.totalItems === 0 && <p>The journal is just getting started.</p>}
+    {page.totalItems === 0 && <p>No posts yet.</p>}
   </section>
   <ListenBanner />
 </BaseLayout>

@@ -41,12 +41,14 @@ const episodes = defineCollection({
     hosts: z.array(reference('hosts')).min(1),
     guests: z.array(reference('guests')).default([]),
     artwork: z.string(),
+    sample: z.boolean().default(false),
+    video: z.string().optional(),
     audio: z.object({
       src: z.string(),
       type: z.string().default('audio/mp4'),
       size: z.number().int().positive(), // Bytes.
       duration: durationSchema, // Normalized to seconds for players and feeds.
-    }),
+    }).optional(),
     transcript: transcriptSchema.optional(),
     chapters: z
       .array(z.object({ title: z.string(), start: timestampSchema }))

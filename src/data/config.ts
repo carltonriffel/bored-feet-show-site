@@ -10,7 +10,7 @@ export const config = {
     name: 'Bored Feet Show',
     title: 'Bored Feet Show | AI Talk for CMs',
     description:
-      'AI news, tools, and ideas helping component manufacturers cut the busywork and build better systems.',
+      'AI news, tools, and ideas for component manufacturers.',
     url: process.env.SITE_URL || 'https://carltonriffel.github.io/',
     language: 'en',
   },
@@ -20,7 +20,7 @@ export const config = {
     email: process.env.PODCAST_EMAIL || '',
     category: 'Technology',
     explicit: false,
-    artwork: '/images/bored-feet-square.jpg',
+    artwork: '/images/bored-feet-cover.jpg',
     copyright: 'Bored Feet Show',
   },
   content: {
@@ -30,6 +30,5 @@ export const config = {
   navigation: [
     { label: 'Episodes', href: '/episodes/' },
     { label: 'Hosts', href: '/hosts/' },
-    { label: 'About', href: '/about/' },
   ],
 }

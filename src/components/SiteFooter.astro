@@ -1,16 +1,12 @@
 ---
-import Brand from './Brand.astro'
 import { config } from '@/data/config'
+import { sitePath } from '@/lib/site-path'
 ---
 
-<footer class="site-footer wrap">
-  <div class="footer-top">
-    <Brand />
-    <p>Hosted by {config.podcast.author}</p>
+<footer class="site-footer bf-footer wrap">
+  <span>© {new Date().getFullYear()} {config.site.name}</span>
+  <nav aria-label="Footer">
+    <a href={sitePath('/about/')}>About</a>
     {config.podcast.platforms.map(({ label, href }) => <a href={href}>{label}</a>)}
-  </div>
-  <div class="footer-bottom">
-    <span>© {new Date().getFullYear()} {config.podcast.copyright}</span>
-    <span>Built with <a href="https://prosefly.com/">Prosefly</a></span>
-  </div>
+  </nav>
 </footer>

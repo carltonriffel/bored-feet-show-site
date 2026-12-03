@@ -18,6 +18,9 @@ import {
 export async function GET({ site }: APIContext) {
   const origin = site ?? new URL(config.site.url)
   const [episodes, hosts] = await Promise.all([getEpisodes(), getHosts()])
+  const audioEpisodes = episodes.flatMap((episode) => episode.data.audio && !episode.data.sample
+    ? [{ episode, audio: episode.data.audio }]
+    : [])
   const renderers = await loadRenderers([getContainerRenderer()])
   const container = await AstroContainer.create({ renderers })
   const absolute = (path: string) => escapeXml(new URL(sitePath(path), origin).href)
@@ -46,7 +49,7 @@ export async function GET({ site }: APIContext) {
       ...hosts.map((host) => personElement(host, 'host', origin)),
     ].join('\n'),
     items: await Promise.all(
-      episodes.map(async (episode) => {
+      audioEpisodes.map(async ({ episode, audio }) => {
         const episodeUrl = new URL(sitePath('/episodes/' + episode.id + '/'), origin)
         const { Content } = await render(episode)
         const renderedHtml = await container.renderToString(Content, {
@@ -59,14 +62,14 @@ export async function GET({ site }: APIContext) {
           pubDate: episode.data.publishedAt,
           link: new URL(sitePath(`/episodes/${episode.id}/`), origin).href,
           enclosure: {
-            url: new URL(sitePath(episode.data.audio.src), origin).href,
-            length: episode.data.audio.size,
-            type: episode.data.audio.type,
+            url: new URL(sitePath(audio.src), origin).href,
+            length: audio.size,
+            type: audio.type,
           },
           customData: [
             artworkElements(episode.data.artwork, episode.data.title, origin),
             `<itunes:author>${escapeXml(formatNames(episode.hosts))}</itunes:author>`,
-            `<itunes:duration>${Math.round(episode.data.audio.duration)}</itunes:duration>`,
+            `<itunes:duration>${Math.round(audio.duration)}</itunes:duration>`,
             `<itunes:episode>${episode.data.number}</itunes:episode>`,
             `<itunes:season>${episode.data.season}</itunes:season>`,
             '<itunes:episodeType>full</itunes:episodeType>',
