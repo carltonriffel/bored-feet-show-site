@@ -1,6 +1,6 @@
 const platforms = [
   { label: 'YouTube', href: process.env.PODCAST_YOUTUBE_URL, icon: 'lucide:play' },
-  { label: 'Spotify', href: process.env.PODCAST_SPOTIFY_URL, icon: 'lucide:audio-lines' },
+  { label: 'Spotify', href: process.env.PODCAST_SPOTIFY_URL || 'https://open.spotify.com/show/6FJws25kp1zHFdoKXGqKPW', icon: 'lucide:audio-lines' },
   { label: 'Apple Podcasts', href: process.env.PODCAST_APPLE_URL, icon: 'lucide:podcast' },
   { label: 'RSS feed', href: process.env.PODCAST_RSS_URL, icon: 'lucide:rss' },
 ].flatMap(({ href, ...platform }) => href ? [{ ...platform, href }] : [])
