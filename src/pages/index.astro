@@ -6,6 +6,17 @@ import { getEpisodes } from '@/lib/content'
 import { sitePath } from '@/lib/site-path'
 
 const [featured, ...episodes] = await getEpisodes()
+const episodePath = sitePath(featured ? `/episodes/${featured.id}/` : '/episodes/')
+const video = featured?.data.video
+const url = video ? new URL(video, Astro.site) : null
+const id = url?.hostname === 'youtu.be' ? url.pathname.slice(1)
+  : url && ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(url.hostname)
+    ? url.searchParams.get('v') : null
+const embed = id && /^[\w-]{11}$/.test(id)
+  ? `https://www.youtube-nocookie.com/embed/${id}?playsinline=1` : null
+const dateFormat = new Intl.DateTimeFormat('en-US', {
+  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+})
 ---
 
 <BaseLayout>
@@ -16,25 +27,38 @@ const [featured, ...episodes] = await getEpisodes()
     <div class="bf-hero-copy">
       <h1 id="show-title">AI for the <em>shop floor.</em></h1>
       <p>AI news, tools, and ideas for component manufacturers.</p>
-      <a class="bf-watch" href={sitePath(featured ? `/episodes/${featured.id}/` : '/episodes/')}>
-        {featured?.data.sample ? 'Watch the sample' : 'Watch episodes'}
+      <a class="bf-watch" href={embed ? '#latest-episode' : episodePath}>
+        {featured?.data.sample ? 'Watch the sample' : featured ? 'Watch latest episode' : 'Watch episodes'}
       </a>
       <p class="bf-host-credit">With <a href={sitePath('/hosts/')}>Carlton Riffel & Craig Mooney</a></p>
     </div>
   </section>
 
   {featured && (
-    <section class="bf-paper" aria-labelledby="featured-title">
+    <section id="latest-episode" class="bf-paper" aria-labelledby="featured-title">
       <div class="bf-feature wrap">
-        <a class="bf-feature-image" href={sitePath(`/episodes/${featured.id}/`)} aria-label={`Watch: ${featured.data.title}`}>
-          <img src={sitePath(featured.data.artwork)} alt="" width="960" height="540" loading="lazy" />
-          <span class="bf-play" aria-hidden="true"></span>
-        </a>
+        {embed ? (
+          <iframe class="bf-player" src={embed} title={featured.data.title}
+            allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen />
+        ) : (
+          <a class="bf-feature-image" href={episodePath} aria-label={`Watch: ${featured.data.title}`}>
+            <img src={sitePath(featured.data.artwork)} alt="" width="960" height="540" loading="lazy" />
+            <span class="bf-play" aria-hidden="true"></span>
+          </a>
+        )}
         <div>
-          <p class="bf-label">{featured.data.sample ? 'Sample episode' : `Episode ${featured.data.number}`}</p>
-          <h2 id="featured-title">{featured.data.title}</h2>
-          <p>{featured.data.description}</p>
-          <a class="bf-text-link" href={sitePath(`/episodes/${featured.id}/`)}>Watch video</a>
+          <div class="episode-meta">
+            <p class="bf-label">{featured.data.sample ? 'Sample episode' : `Episode ${featured.data.number}`}</p>
+            <time datetime={featured.data.publishedAt.toISOString().slice(0, 10)}>
+              {dateFormat.format(featured.data.publishedAt)}
+            </time>
+          </div>
+          <h2 id="featured-title"><a href={episodePath}>{featured.data.title}</a></h2>
+          <p class="summary">{featured.data.description}</p>
+          <div class="episode-actions">
+            <a class="bf-text-link" href={episodePath}>{embed ? 'Show notes' : 'View episode'}</a>
+            {embed && <a class="bf-text-link" href={video}>Watch on YouTube ↗</a>}
+          </div>
         </div>
       </div>
     </section>
@@ -47,3 +71,24 @@ const [featured, ...episodes] = await getEpisodes()
     </section>
   )}
 </BaseLayout>
+
+
+<style>
+  .episode-meta, .episode-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem 1.25rem;
+  }
+  .episode-meta time { font-size: .9rem; font-weight: 600; color: #54514a; }
+  .episode-actions { font-size: .95rem; }
+  .episode-actions a:last-child, #featured-title a:hover { color: #115965; }
+  .summary { font-size: clamp(1rem, 1.35vw, 1.125rem); line-height: 1.55; }
+  #featured-title { font-size: clamp(2.4rem, 4.4vw, 3.8rem); margin-block: .75rem 1rem; }
+  @media (min-width: 861px) {
+    .bf-feature.wrap { grid-template-columns: 1.35fr 1fr; }
+  }
+  @media (max-width: 860px) {
+    .bf-feature.wrap { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
